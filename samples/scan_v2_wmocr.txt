@@ -1,0 +1,40 @@
+
+=== photo_1_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:original 6.098s]
+  Lote= | Fab= | Venc=
+
+=== photo_1_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 3.607s]
+  Lote= | Fab= | Venc=
+
+=== photo_2_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:original 4.64s]
+  Lote=51265 | Fab=12/2021 | Venc=12/2024
+
+=== photo_2_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 3.397s]
+  Lote= | Fab=02/2025 | Venc=02/2027
+
+=== photo_2026-02-25_14-32-02.jpg === [WindowsMediaOcr:original 6.049s]
+  Lote= | Fab= | Venc=
+
+=== photo_3_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:original 4.204s]
+  Lote=18629 | Fab=09/2022 | Venc=09/2025
+
+=== photo_3_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 3.039s]
+  Lote=317581 | Fab= | Venc=06/2028
+
+=== photo_4_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:grayscale_contrast 6.421s]
+  Lote= | Fab= | Venc=
+
+=== photo_4_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 3.145s]
+  Lote=0435 | Fab= | Venc=04/2027
+
+=== photo_5_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:grayscale_contrast 5.535s]
+  Lote= | Fab= | Venc=10/2026
+
+=== photo_5_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:grayscale_contrast 2.699s]
+  Lote=25050 | Fab=09/2025 | Venc=09/2027
+
+=== photo_6_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:upscale_sharpen 5.354s]
+  Lote=24A30 | Fab=01/2024 | Venc=
+
+=== photo_6_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:upscale_sharpen 3.2s]
+  Lote= | Fab= | Venc=
+

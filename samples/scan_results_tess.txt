@@ -1,0 +1,134 @@
+
+=== photo_1_2026-02-25_14-31-38.jpg === [Tesseract:invert 3.99s]
+  Lote= | Fab= | Venc=08/2007
+  Raw: PEPIOnpEO
+
+8/07
+
+=== photo_1_2026-03-05_14-49-00.jpg === [Tesseract:invert 4.051s]
+  Lote=7410002 | Fab= | Venc=
+  Raw: Registros /Registration Nos.:
+
+El Salvador 19269
+Guatemala RMG-19269
+Honduras RMH-19269
+Nicaragua RMN19269
+Costa Rica 2102-BA-14218
+Panama 41132
+Rep. Dominicana 98-0382
+
+ll
+
+7410002
+
+Ll
+
+Producto Centroamericano elaborado en El Salvador por Corporaci6n Bonima. S.A. de C.V.
+Central American product made in El Salvador by Corporaci6n Bonima S.A. de C.V.
+
+=== photo_2_2026-02-25_14-31-38.jpg === [Tesseract:original 3.775s]
+  Lote=5851265 | Fab=12/2021 | Venc=12/2024
+  Raw: f
+
+   
+     
+   
+ 
+    
+     
+     
+   
+    
+
+TOO
+
+3 594455800010
+
+LOT: 5851265
+MFG: 12/2021
+12/2024
+
+ 
+ 
+
+Costa Rica : Reg. N 4416-HC-4277 - Ecuador : Reg. N 24.718-09-02 - Guatemala :
+Reg. N PF-24.948 - Honduras : Reg. N M-10551 - Nicaragua : Reg. N 0170181002 -
+Panama : Reg. N 55655 - Republica Dominicana : Reg. N 2002-0961 - El Salvador :
+Reg. NP FOS8321082002.
+
+Les Laboratoires Servier - France
+kZ  Fabricant/ Manufacturer / Fabricante :
+servi Les Laboratoires Servier Industrie
+45520 Gidy - France - Francia
+
+=== photo_2_2026-03-05_14-49-00.jpg === [Tesseract:original 2.259s]
+  Lote= | Fab=02/2020 | Venc=02/2020
+  Raw: 4202-20
+4680b30S
+a202-20
+
+=== photo_2026-02-25_14-32-02.jpg === [Tesseract:upscale_sharpen 4.526s]
+  Lote= | Fab= | Venc=
+  Raw: AA a
+
+=== photo_3_2026-02-25_14-31-38.jpg === [Tesseract:upscale_sharpen 3.883s]
+  Lote=18623 | Fab=09/2022 | Venc=09/2022
+  Raw: FAB. LOTE UENCE
+09-22 18623 19-25
+
+=== photo_3_2026-03-05_14-49-00.jpg === [Tesseract:grayscale_contrast 2.503s]
+  Lote= | Fab= | Venc=
+  Raw: 461670052AA
+2028/06
+
+=== photo_4_2026-02-25_14-31-38.jpg === [Tesseract:original 4.719s]
+  Lote= | Fab= | Venc=
+  Raw: 
+
+=== photo_4_2026-03-05_14-49-00.jpg === [Tesseract:upscale_sharpen 2.685s]
+  Lote= | Fab= | Venc=
+  Raw: IA
+
+=== photo_5_2026-02-25_14-31-38.jpg === [Tesseract:original 4.214s]
+  Lote= | Fab= | Venc=
+  Raw: 
+
+=== photo_5_2026-03-05_14-49-00.jpg === [Tesseract:original 1.675s]
+  Lote=25050408 | Fab=09/2025 | Venc=09/2027
+  Raw: L:25050408
+2M:09/25 E:09/27
+MUESTRA MEDICA
+
+Antiacido-
+Antiflatulento
+
+=== photo_6_2026-02-25_14-31-38.jpg === [Tesseract:invert 3.874s]
+  Lote= | Fab= | Venc=
+  Raw: L: 24A30
+F:01-Z0Z24
+U:0172027
+
+=== photo_6_2026-03-05_14-49-00.jpg === [Tesseract:original 3.473s]
+  Lote=213 | Fab= | Venc=
+  Raw: SUSPENSION
+
+Peptofin
+
+Magaldrato 800mg 4
+Simeticona 60 mg/10 mL
+
+Producto Centroamericano
+
+echo en Honduras por:
+Laboratorios Finlay S. A.
+cacias 12 calle 4-6 ave N.O.
+N.O. Apdo. Postal 213.
+dro Sula PBX: (504)2518-0010
+www.labfinlay.hn
+
+onduras: HN-M-1017-0214
+
+ 
+
+AGITEGE BIEN ANTEE Me licAn
+

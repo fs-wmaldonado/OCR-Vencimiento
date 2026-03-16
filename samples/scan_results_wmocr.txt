@@ -1,0 +1,158 @@
+
+=== photo_1_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:original 3.602s]
+  Lote= | Fab= | Venc=
+  Raw: 
+
+=== photo_1_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 2.655s]
+  Lote= | Fab= | Venc=
+  Raw: Registros/Registration Nos.:
+Medicamentos
+EI Salvador
+Guatemala
+Honduras
+Nicaragua
+Costa Rica
+Panamá
+Rep. Dominicana
+19269
+RMG.19269
+RMH. 1 9269
+RMN19269
+2102.BA.14218
+41132
+98-0382
+7 410002 802312
+Producto Centroamericano elaborado en EI Salvador por Corporación Bonima, SA. de C.V.
+Central American product made in EI Salvador by Corporación Bonima, S.A. de C.V.
+1
+..55-'*$3!.—,.
+El Salvador
+Panamå
+RMH. 9269
+Producto Centroamericano elaborado en El Salvador por Corporaciån Bonima. SA de C.V.
+Central American product made in El Salvador by CorporaciOn Bonima. SA de C.V.
+
+=== photo_2_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:original 3.551s]
+  Lote=51265 | Fab=12/2021 | Venc=12/2024
+  Raw: III I II II III II III
+3 594455 800010
+LOT:
+MFG:
+—4'51265
+12/2021
+12/2024
+costa Rica : Reg. NO 4416-HC-4277 - Ecuador : Reg. NO 24.718-09-02 Guatemala :
+Reg. NO PF-24,948 - Honduras : Reg. NO M-10551 Nicaragua Reg. NO 0170181002 -
+Panamá : Reg. NO 55655 - República Dominicana : Reg. N' 2002-0961 - EI Salvador :
+Reg. NO F058321082002.
+Les Laboratoires Servier - France
+Fabricant / Manufacturer / Fabricante :
+Les Laboratoires Servier Industrie
+45520 Gidy - France - Francia
+III I II II III
+12/2ø24
+costa Rita : Reg. NO 4416-HC-4277 - Ecuador : Reg. NO 24.718-09-02 Guatemala :
+Reg. NO F-24,948 - Honduras : Reg. NO M-10551 Nicaragua Reg. NO 0170181002 -
+Panamå Reg. NO 55655 - Repüblica Dominicana : Reg. NO 2002-0961 - El Salvador :
+
+=== photo_2_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 2.576s]
+  Lote= | Fab=02/2025 | Venc=02/2027
+  Raw: Enalapril
+Maleato
+20 mg
+oe-2025
+SUF10897
+02-2027
+MIC
+02-2025
+SUFI 0897
+
+=== photo_2026-02-25_14-32-02.jpg === [WindowsMediaOcr:original 6.127s]
+  Lote= | Fab= | Venc=
+  Raw: 
+
+=== photo_3_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:original 4.573s]
+  Lote=18629 | Fab=09/2022 | Venc=09/2025
+  Raw: LOTE VENCE
+FRE.
+09/22 18629
+LOTE UENCE
+FRB.
+09/22 18629 09/25
+
+=== photo_3_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 3.165s]
+  Lote=317581 | Fab= | Venc=
+  Raw: o
+Lot
+#317581
+50428 16415
+46167 OOS2AA
+2028/06
+4G16700S2AA
+
+=== photo_4_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:grayscale_contrast 6.605s]
+  Lote= | Fab= | Venc=
+  Raw: 17840 00406
+7
+z 2023
+/ zozs
+F
+
+=== photo_4_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 3.225s]
+  Lote=0435 | Fab= | Venc=
+  Raw: Lote:
+Cad.:
+z c 0435
+04
+20? 7 04
+
+=== photo_5_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:grayscale_contrast 4.989s]
+  Lote= | Fab= | Venc=
+  Raw: F. 1 0 zeoee
+fio zzoe6
+F. 10 zeoez
+IO/ZOZ6
+
+=== photo_5_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:upscale_sharpen 1.786s]
+  Lote=25050 | Fab=09/2025 | Venc=09/2027
+  Raw: 200 mL
+SUSPENSIÓN
+Peptof'n@
+Magaldrato 800mg +
+Simeticona 60 mg/10 mL
+L: ¿soso oe
+11:09/25 E•.09/2?
+MUESTRA MEDICA
+Antiácido-
+Antiflatulento
+SUSPENSION
+L: 25050 ice
+M:09/2s E•.09/27
+WESTRA MEDICA
+Antiåcido-
+
+=== photo_6_2026-02-25_14-31-38.jpg === [WindowsMediaOcr:upscale_sharpen 4.088s]
+  Lote= | Fab=01/2024 | Venc=01/2024
+  Raw: L: 24A30
+F: 01/2024
+
+=== photo_6_2026-03-05_14-49-00.jpg === [WindowsMediaOcr:original 2.346s]
+  Lote=213 | Fab= | Venc=
+  Raw: SUSPENSIÓN
+Peptofin@
+Magaldrato 800mg +
+Simeticona 60 mg/10 mL
+Producto Centroamericano
+Hecho en Honduras por:
+Laboratorios Finlay S. A.
+Bo. Las Acacias 12 calle, 4-6 ave N.O.
+No. 45 , N.O. Apdo. Postal 213,
+San Pedro sula, PBX: (504)2518-0010
+www.labfinlay.hn
+R.S.Honduras: HN-M-1017-0214
+7 420000 606317
+AGITES
+SUSPENSION
+Simeticona 60 mg/l() mL
+R.S.Honduras: NN-M-1017-0214
+

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>OCR Vencimiento</title>
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #1a1d27; --surface2: #242836;
+      --border: #2e3346; --text: #e8eaed; --text2: #9aa0b4;
+      --accent: #6c63ff; --accent2: #5a52d5;
+      --green: #34d399; --yellow: #fbbf24; --red: #f87171;
+      --radius: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { font-size: 1.8rem; margin-bottom: 4px; }
+    header p { color: var(--text2); font-size: 0.9rem; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .card h2 .icon { font-size: 1.2rem; }
+
+    /* Config row */
+    .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .config-grid label { font-size: 0.8rem; color: var(--text2); display: block; margin-bottom: 4px; }
+    .config-grid select {
+      width: 100%; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; cursor: pointer;
+    }
+    .engine-badge {
+      display: inline-block; background: var(--accent); color: #fff; padding: 2px 10px;
+      border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-top: 6px;
+    }
+
+    /* Tab bar */
+    .tab-bar { display: flex; gap: 0; margin-bottom: 16px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .tab-btn {
+      flex: 1; padding: 12px 6px; background: var(--surface2); color: var(--text2); border: none;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: center;
+      transition: background .2s, color .2s;
+    }
+    .tab-btn:hover { background: var(--surface); color: var(--text); }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed var(--border); border-radius: var(--radius);
+      padding: 32px 16px; text-align: center; cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .upload-zone:hover, .upload-zone.drag-over { border-color: var(--accent); background: rgba(108,99,255,.06); }
+    .upload-zone input { display: none; }
+    .upload-zone .icon-upload { font-size: 2.5rem; margin-bottom: 8px; }
+    .upload-zone .hint { font-size: 0.75rem; color: var(--text2); margin-top: 6px; }
+
+    /* Camera */
+    .camera-container { position: relative; width: 100%; background: #000; border-radius: var(--radius); overflow: hidden; }
+    .camera-container video { width: 100%; display: block; border-radius: var(--radius); }
+    .camera-container canvas { display: none; }
+    .camera-overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 16px;
+      pointer-events: none;
+    }
+    .camera-guide {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 80%; height: 60%; border: 2px solid rgba(108,99,255,0.6); border-radius: 12px;
+    }
+    .camera-status {
+      background: rgba(0,0,0,0.6); color: #fff; padding: 6px 14px; border-radius: 20px;
+      font-size: 0.8rem; pointer-events: auto; margin-bottom: 8px;
+    }
+    .camera-btns { display: flex; gap: 10px; pointer-events: auto; }
+    .cam-btn {
+      background: var(--accent); color: #fff; border: none; padding: 10px 24px;
+      border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      transition: background .2s;
+    }
+    .cam-btn:hover { background: var(--accent2); }
+    .cam-btn.stop { background: var(--red); }
+    .cam-btn.stop:hover { background: #e65555; }
+    .cam-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Auto-detect indicators */
+    .detect-panel {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 5;
+    }
+    .detect-badge {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+      backdrop-filter: blur(8px); transition: all .3s;
+    }
+    .detect-badge.off  { background: rgba(0,0,0,0.5); color: #888; }
+    .detect-badge.on   { background: rgba(52,211,153,0.25); color: var(--green); border: 1px solid var(--green); }
+    .detect-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #555; transition: background .3s;
+    }
+    .detect-badge.on .dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .detect-badge .det-val { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+
+    /* Barcode overlay box */
+    .barcode-overlay-box {
+      position: absolute; border: 2px solid var(--green); border-radius: 4px;
+      pointer-events: none; z-index: 4;
+      box-shadow: 0 0 8px rgba(52,211,153,0.4);
+      transition: all .15s;
+    }
+    .barcode-overlay-box::after {
+      content: attr(data-label); position: absolute; top: -20px; left: 0;
+      background: var(--green); color: #000; font-size: 0.65rem; font-weight: 700;
+      padding: 1px 6px; border-radius: 3px; white-space: nowrap;
+    }
+
+    /* Camera guide animations for detection states */
+    .camera-guide.detecting {
+      border-color: rgba(251,191,36,0.7);
+      animation: pulse-yellow 1.5s ease-in-out infinite;
+    }
+    .camera-guide.ready {
+      border-color: rgba(52,211,153,0.8);
+      animation: pulse-green 1s ease-in-out infinite;
+    }
+    @keyframes pulse-yellow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,0); }
+      50% { box-shadow: 0 0 20px 4px rgba(251,191,36,0.3); }
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+      50% { box-shadow: 0 0 20px 4px rgba(52,211,153,0.4); }
+    }
+
+    /* Preview */
+    .preview-area { display: none; margin: 14px 0; text-align: center; }
+    .preview-area.visible { display: block; }
+    .preview-img { max-width: 100%; max-height: 280px; border-radius: 8px; border: 1px solid var(--border); }
+    .file-info { font-size: 0.8rem; color: var(--text2); margin-top: 6px; }
+
+    /* Process button */
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px; margin-top: 14px;
+      background: var(--accent); color: #fff; font-size: 1rem; font-weight: 700;
+      border: none; border-radius: 10px; cursor: pointer; transition: background .2s;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent2); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.loading .spinner { display: inline-block; }
+    .btn.loading .btn-text { display: none; }
+    .spinner {
+      display: none; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,.3);
+      border-top-color: #fff; border-radius: 50%; animation: spin .6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Results */
+    .results { display: none; }
+    .results.visible { display: block; }
+    .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .field-card { background: var(--surface2); border-radius: 8px; padding: 16px; position: relative; overflow: hidden; }
+    .field-card .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text2); margin-bottom: 4px; }
+    .field-card .value { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .field-card .value.empty { color: var(--text2); font-style: italic; font-weight: 400; font-size: 0.95rem; }
+    .field-card .conf-indicator {
+      position: absolute; top: 0; right: 0; width: 6px; height: 100%;
+    }
+
+    .meta-row { display: flex; gap: 16px; flex-wrap: wrap; color: var(--text2); font-size: 0.85rem; margin-bottom: 12px; }
+    .meta-row span { display: flex; align-items: center; gap: 4px; }
+
+    .confidence-bar { margin-top: 12px; display: flex; align-items: center; gap: 10px; }
+    .confidence-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+    .confidence-fill { height: 100%; border-radius: 4px; transition: width .4s; }
+    .confidence-label { font-size: 0.9rem; font-weight: 700; min-width: 50px; }
+
+    .raw-toggle {
+      background: none; border: 1px solid var(--border); color: var(--text2);
+      border-radius: 6px; padding: 6px 14px; font-size: 0.8rem; cursor: pointer;
+    }
+    .raw-toggle:hover { color: var(--text); border-color: var(--text); }
+    .raw-text {
+      display: none; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; margin-top: 10px;
+      font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 0.82rem;
+      white-space: pre-wrap; max-height: 300px; overflow-y: auto; color: var(--text2);
+    }
+    .raw-text.visible { display: block; }
+
+    /* Barcode section */
+    .barcode-item {
+      background: var(--surface2); border-radius: 8px; padding: 10px 14px; margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .barcode-item .val { font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+    .barcode-item .fmt { color: var(--text2); font-size: .8rem; background: var(--bg); padding: 2px 8px; border-radius: 4px; }
+
+    /* History */
+    .history-header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .history-table th { text-align: left; color: var(--text2); font-weight: 500; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    .history-table td { padding: 8px 4px; border-bottom: 1px solid var(--surface2); }
+    .no-history { color: var(--text2); font-style: italic; font-size: 0.9rem; }
+    .history-clear { background: none; border: 1px solid var(--border); color: var(--text2); padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; }
+    .history-clear:hover { color: var(--red); border-color: var(--red); }
+
+    /* Confidence colors */
+    .conf-high { color: var(--green); }
+    .conf-mid { color: var(--yellow); }
+    .conf-low { color: var(--red); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .config-grid { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 0.78rem; padding: 10px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 OCR Vencimiento</h1>
+      <p>Extrae Lote, Fabricación y Vencimiento de etiquetas de productos</p>
+    </header>
+
+    <!-- Config -->
+    <div class="card">
+      <h2><span class="icon">⚙️</span> Configuración</h2>
+      <div class="config-grid">
+        <div>
+          <label>Motor OCR</label>
+          <select id="engineSelect"></select>
+          <span class="engine-badge" id="engineBadge">—</span>
+        </div>
+        <div>
+          <label>Modo de extracción</label>
+          <select id="modeSelect">
+            <option value="all" selected>Todo (Etiqueta + Código de barras)</option>
+            <option value="label">Solo Etiqueta (Lote/Fab/Venc)</option>
+            <option value="barcode">Solo Código de Barras</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; align-items:center; gap:10px; font-size:0.85rem;">
+        <span id="pythonStatusDot" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--border);"></span>
+        <span>Servicio Python:</span>
+        <span id="pythonStatusText" style="color:var(--text2);">Verificando...</span>
+      </div>
+    </div>
+            <option value="label">Solo Etiqueta (Lote/Fab/Venc)</option>
+            <option value="barcode">Solo Código de Barras</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capture tabs -->
+    <div class="card">
+      <h2><span class="icon">📷</span> Captura de Imagen</h2>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="upload">📁 Subir Archivo</button>
+        <button class="tab-btn" data-tab="camera">📷 Cámara Manual</button>
+        <button class="tab-btn" data-tab="auto">🔄 Cámara Auto</button>
+      </div>
+
+      <!-- Tab 1: Upload -->
+      <div class="tab-panel active" id="tab-upload">
+        <div class="upload-zone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+          <div class="icon-upload">📁</div>
+          <p>Arrastra una imagen aquí o <strong>haz clic</strong> para seleccionar</p>
+          <div class="hint">JPEG o PNG · Máx. 10 MB</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Manual Camera -->
+      <div class="tab-panel" id="tab-camera">
+        <div class="camera-container" id="manualCamContainer">
+          <video id="manualVideo" autoplay playsinline muted></video>
+          <canvas id="manualCanvas"></canvas>
+          <div class="camera-overlay">
+            <div class="camera-guide"></div>
+            <div class="camera-status" id="manualStatus">Cámara no iniciada</div>
+            <div class="camera-btns">
+              <button class="cam-btn" id="startManualCam">▶ Iniciar Cámara</button>
+              <button class="cam-btn" id="captureBtn" disabled>📸 Capturar</button>
+              <button class="cam-btn stop" id="stopManualCam" disabled>⏹ Detener</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Auto Camera -->
+      <div class="tab-panel" id="tab-auto">
+        <div class="camera-container" id="autoCamContainer">
+          <video id="autoVideo" autoplay playsinline muted></video>
+          <canvas id="autoCanvas"></canvas>
+          <!-- Real-time detection indicators -->
+          <div class="detect-panel" id="detectPanel">
+            <div class="detect-badge off" id="badgeBarcode"><span class="dot"></span> Código barras: <span class="det-val" id="barcodeDetVal">—</span></div>
+            <div class="detect-badge off" id="badgeText"><span class="dot"></span> Texto: <span class="det-val" id="textDetVal">—</span></div>
+          </div>
+          <!-- Barcode bounding boxes rendered here -->
+          <div id="barcodeOverlays"></div>
+          <div class="camera-overlay">
+            <div class="camera-guide" id="autoGuide"></div>
+            <div class="camera-status" id="autoStatus">Cámara automática no iniciada</div>
+            <div class="camera-btns">
+              <button class="cam-btn" id="startAutoCam">▶ Iniciar Auto-Captura</button>
+              <button class="cam-btn stop" id="stopAutoCam" disabled>⏹ Detener</button>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text2); margin-top:8px; text-align:center;">
+          Detecta códigos de barras y texto en tiempo real. Captura automáticamente al detectar contenido estable.
+        </p>
+      </div>
+
+      <!-- Preview (shared) -->
+      <div class="preview-area" id="previewArea">
+        <img id="previewImg" class="preview-img" alt="Vista previa">
+        <div class="file-info" id="fileInfo"></div>
+      </div>
+
+      <button class="btn" id="processBtn" disabled>
+        <div class="spinner"></div>
+        <span class="btn-text">🔎 Procesar Imagen</span>
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div class="card results" id="resultsCard">
+      <h2><span class="icon">📋</span> Datos Extraídos</h2>
+      <div class="results-grid">
+        <div class="field-card">
+          <div class="conf-indicator" id="confLote"></div>
+          <div class="label">Lote</div>
+          <div class="value" id="resLote">—</div>
+        </div>
+        <div class="field-card">
+          <div class="conf-indicator" id="confFab"></div>
+          <div class="label">Fabricación</div>
+          <div class="value" id="resFab">—</div>
+        </div>
+        <div class="field-card">
+          <div class="conf-indicator" id="confVenc"></div>
+          <div class="label">Vencimiento</div>
+          <div class="value" id="resVenc">—</div>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span>⏱️ <span id="resTime">-</span></span>
+        <span>🎯 Estrategia: <span id="resStrategy">-</span></span>
+        <span>🔧 Motor: <span id="resEngine">-</span></span>
+      </div>
+
+      <div class="confidence-bar">
+        <span style="font-size:.85rem; color:var(--text2)">Confianza:</span>
+        <div class="confidence-track">
+          <div class="confidence-fill" id="confFill"></div>
+        </div>
+        <span class="confidence-label" id="confLabel">-</span>
+      </div>
+
+      <!-- Barcode results -->
+      <div id="barcodeSection" style="display:none; margin-top:16px;">
+        <h3 style="font-size:.9rem; color:var(--text2); margin-bottom:8px;">📊 Códigos de Barras Detectados</h3>
+        <div id="barcodeList"></div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <button class="raw-toggle" id="rawToggle">Mostrar texto crudo ▾</button>
+        <pre class="raw-text" id="rawText"></pre>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="card">
+      <h2>
+        <span class="icon">📜</span>
+        <span class="history-header">
+          Historial
+          <button class="history-clear" id="clearHistory">Limpiar</button>
+        </span>
+      </h2>
+      <div id="historyContainer">
+        <p class="no-history" id="noHistory">Sin procesamiento aún.</p>
+        <table class="history-table" id="historyTable" style="display:none">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Fuente</th>
+              <th>Lote</th>
+              <th>Fab.</th>
+              <th>Venc.</th>
+              <th>Conf.</th>
+              <th>Tiempo</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = window.location.origin;
+    let selectedBlob = null;
+    let selectedName = '';
+    let thumbUrl = null;
+    const historyItems = JSON.parse(localStorage.getItem('ocrHistory') || '[]');
+
+    // ── Init ──
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadEngines();
+      await checkPythonStatus();
+      setupTabs();
+      setupUpload();
+      setupManualCamera();
+      setupAutoCamera();
+      renderHistory();
+      // Periodic Python status check every 30s
+      setInterval(checkPythonStatus, 30000);
+    });
+
+    // ── Python Status ──
+    async function checkPythonStatus() {
+      const dot = document.getElementById('pythonStatusDot');
+      const txt = document.getElementById('pythonStatusText');
+      try {
+        const res = await fetch(`${API}/api/ocr/python-status`);
+        const data = await res.json();
+        if (data.available) {
+          dot.style.background = 'var(--green)';
+          txt.textContent = 'Conectado (mayor precisión)';
+          txt.style.color = 'var(--green)';
+        } else {
+          dot.style.background = 'var(--red)';
+          txt.textContent = 'Desconectado (solo .NET)';
+          txt.style.color = 'var(--red)';
+        }
+      } catch {
+        dot.style.background = 'var(--red)';
+        txt.textContent = 'Error de conexión';
+        txt.style.color = 'var(--red)';
+      }
+    }
+
+    // ── Engines ──
+    async function loadEngines() {
+      try {
+        const res = await fetch(`${API}/api/ocr/engines`);
+        const data = await res.json();
+        const sel = document.getElementById('engineSelect');
+        sel.innerHTML = '';
+        data.available.forEach(e => {
+          const opt = document.createElement('option');
+          opt.value = e;
+          opt.textContent = e === 'Ensemble' ? '🔀 Ensemble (todos)' :
+                            e === 'Python' ? '🐍 Python (máxima precisión)' : e;
+          if (e === data.current) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        document.getElementById('engineBadge').textContent = data.current;
+        sel.addEventListener('change', () => {
+          document.getElementById('engineBadge').textContent = sel.value;
+        });
+      } catch { console.error('Error loading engines'); }
+    }
+
+    // ── Tabs ──
+    function setupTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+          if (btn.dataset.tab !== 'camera') stopCamera('manual');
+          if (btn.dataset.tab !== 'auto') stopCamera('auto');
+        });
+      });
+    }
+
+    // ── Upload ──
+    function setupUpload() {
+      const dz = document.getElementById('dropZone');
+      const fi = document.getElementById('fileInput');
+      dz.addEventListener('click', () => fi.click());
+      fi.addEventListener('change', e => { if (e.target.files.length) handleFile(e.target.files[0]); });
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+      });
+    }
+
+    function handleFile(file) {
+      if (!file.type.match(/image\/(jpeg|png)/) && !file.name.match(/\.(jpg|jpeg|png)$/i)) {
+        alert('Solo imágenes JPEG o PNG'); return;
+      }
+      if (file.size > 10 * 1024 * 1024) { alert('Archivo muy grande (máx 10 MB)'); return; }
+      setPreview(file, file.name, `${(file.size / 1024).toFixed(1)} KB · ${file.type}`);
+    }
+
+    function setPreview(blob, name, info) {
+      selectedBlob = blob;
+      selectedName = name;
+      if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+      thumbUrl = URL.createObjectURL(blob);
+      document.getElementById('previewImg').src = thumbUrl;
+      document.getElementById('fileInfo').textContent = info;
+      document.getElementById('previewArea').classList.add('visible');
+      document.getElementById('processBtn').disabled = false;
+    }
+
+    // ── Manual Camera ──
+    let manualStream = null;
+    function setupManualCamera() {
+      document.getElementById('startManualCam').addEventListener('click', () => startCamera('manual'));
+      document.getElementById('stopManualCam').addEventListener('click', () => stopCamera('manual'));
+      document.getElementById('captureBtn').addEventListener('click', captureManual);
+    }
+
+    async function startCamera(mode) {
+      const video = document.getElementById(mode === 'manual' ? 'manualVideo' : 'autoVideo');
+      const status = document.getElementById(mode === 'manual' ? 'manualStatus' : 'autoStatus');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }
+        });
+        video.srcObject = stream;
+        if (mode === 'manual') {
+          manualStream = stream;
+          document.getElementById('startManualCam').disabled = true;
+          document.getElementById('captureBtn').disabled = false;
+          document.getElementById('stopManualCam').disabled = false;
+          status.textContent = '🟢 Cámara activa — apunta al producto y captura';
+        } else {
+          autoStream = stream;
+          document.getElementById('startAutoCam').disabled = true;
+          document.getElementById('stopAutoCam').disabled = false;
+          status.textContent = '🟢 Auto-detección activa — mantén el producto quieto';
+          startAutoDetection();
+        }
+      } catch (err) {
+        status.textContent = '🔴 Error: ' + (err.message || 'No se pudo acceder a la cámara');
+      }
+    }
+
+    function stopCamera(mode) {
+      const video = document.getElementById(mode === 'manual' ? 'manualVideo' : 'autoVideo');
+      const stream = mode === 'manual' ? manualStream : autoStream;
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+        video.srcObject = null;
+      }
+      if (mode === 'manual') {
+        manualStream = null;
+        document.getElementById('startManualCam').disabled = false;
+        document.getElementById('captureBtn').disabled = true;
+        document.getElementById('stopManualCam').disabled = true;
+        document.getElementById('manualStatus').textContent = 'Cámara detenida';
+      } else {
+        autoStream = null;
+        stopAutoDetection();
+        document.getElementById('startAutoCam').disabled = false;
+        document.getElementById('stopAutoCam').disabled = true;
+        document.getElementById('autoStatus').textContent = 'Auto-captura detenida';
+      }
+    }
+
+    function captureManual() {
+      const video = document.getElementById('manualVideo');
+      const canvas = document.getElementById('manualCanvas');
+      captureFrame(video, canvas, 'Cámara Manual');
+    }
+
+    function captureFrame(video, canvas, sourceName) {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0);
+      canvas.toBlob(blob => {
+        if (blob) {
+          const name = `${sourceName}_${new Date().toLocaleTimeString().replace(/:/g,'-')}.jpg`;
+          setPreview(blob, name, `${(blob.size / 1024).toFixed(1)} KB · captura de cámara`);
+        }
+      }, 'image/jpeg', 0.92);
+    }
+
+    // ── Auto Camera (Smart Detection) ──
+    let autoStream = null;
+    let autoInterval = null;
+    let prevFrameData = null;
+    let stableCount = 0;
+    let autoProcessing = false;
+    const STABLE_THRESHOLD = 0.985;
+    const STABLE_FRAMES_NEEDED = 4;
+    const AUTO_CHECK_MS = 350;
+
+    // Detection state
+    let barcodeDetector = null;
+    let lastBarcodes = [];
+    let lastTextScore = 0;
+    let contentDetected = false;
+    let contentStableCount = 0;
+    const CONTENT_STABLE_NEEDED = 3;
+
+    // Initialize BarcodeDetector if available
+    function initBarcodeDetector() {
+      if ('BarcodeDetector' in window) {
+        try {
+          barcodeDetector = new BarcodeDetector({
+            formats: ['ean_13', 'ean_8', 'code_128', 'code_39', 'qr_code', 'data_matrix', 'itf']
+          });
+          console.log('BarcodeDetector API available');
+          return true;
+        } catch (e) { console.warn('BarcodeDetector init failed:', e); }
+      }
+      console.log('BarcodeDetector API not available — using stability-only mode');
+      return false;
+    }
+
+    function setupAutoCamera() {
+      document.getElementById('startAutoCam').addEventListener('click', () => startCamera('auto'));
+      document.getElementById('stopAutoCam').addEventListener('click', () => stopCamera('auto'));
+      initBarcodeDetector();
+    }
+
+    function startAutoDetection() {
+      stableCount = 0;
+      prevFrameData = null;
+      autoProcessing = false;
+      contentDetected = false;
+      contentStableCount = 0;
+      lastBarcodes = [];
+      lastTextScore = 0;
+      const video = document.getElementById('autoVideo');
+      const canvas = document.getElementById('autoCanvas');
+      const status = document.getElementById('autoStatus');
+      const guide = document.getElementById('autoGuide');
+
+      autoInterval = setInterval(async () => {
+        if (!autoStream || video.readyState < 2 || autoProcessing) return;
+
+        // ── 1. Frame stability check ──
+        canvas.width = 320;
+        canvas.height = Math.round(320 * video.videoHeight / video.videoWidth) || 240;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const currentData = imgData.data;
+
+        let isStable = false;
+        if (prevFrameData) {
+          const similarity = computeSimilarity(prevFrameData, currentData);
+          isStable = similarity >= STABLE_THRESHOLD;
+          if (!isStable) {
+            stableCount = 0;
+            contentStableCount = 0;
+          }
+        }
+        prevFrameData = new Uint8ClampedArray(currentData);
+
+        // ── 2. Real-time barcode detection ──
+        let barcodeFound = false;
+        let barcodeValues = [];
+        if (barcodeDetector && isStable) {
+          try {
+            const detected = await barcodeDetector.detect(video);
+            barcodeFound = detected.length > 0;
+            if (barcodeFound) {
+              lastBarcodes = detected;
+              barcodeValues = detected.map(b => b.rawValue);
+              renderBarcodeOverlays(detected, video);
+            } else {
+              clearBarcodeOverlays();
+            }
+          } catch (e) { /* ignore detect errors */ }
+        } else if (!isStable) {
+          clearBarcodeOverlays();
+        }
+
+        // ── 3. Text/contrast detection (lightweight edge analysis) ──
+        let textLikely = false;
+        if (isStable) {
+          const edgeScore = computeEdgeScore(imgData);
+          lastTextScore = edgeScore;
+          textLikely = edgeScore > 0.12; // threshold: 12% edge pixels ≈ text/labels
+        }
+
+        // ── 4. Update detection badges ──
+        updateBadge('badgeBarcode', 'barcodeDetVal', barcodeFound,
+          barcodeFound ? barcodeValues[0].substring(0, 16) : '—');
+        updateBadge('badgeText', 'textDetVal', textLikely,
+          textLikely ? `${Math.round(lastTextScore * 100)}% bordes` : '—');
+
+        // ── 5. Content-aware capture logic ──
+        contentDetected = barcodeFound || textLikely;
+
+        if (!isStable) {
+          guide.className = 'camera-guide';
+          status.textContent = '🔴 Movimiento — mantén quieto';
+          return;
+        }
+
+        if (contentDetected) {
+          stableCount++;
+          contentStableCount++;
+          guide.className = 'camera-guide detecting';
+          const progress = Math.min(contentStableCount, CONTENT_STABLE_NEEDED);
+          const what = barcodeFound && textLikely ? 'código + texto' :
+                       barcodeFound ? 'código de barras' : 'texto/etiqueta';
+          status.textContent = `🟡 Detectado: ${what} — estabilizando... ${progress}/${CONTENT_STABLE_NEEDED}`;
+
+          if (contentStableCount >= CONTENT_STABLE_NEEDED && stableCount >= STABLE_FRAMES_NEEDED) {
+            guide.className = 'camera-guide ready';
+            status.textContent = '🟢 ¡Captura inteligente! Procesando...';
+            triggerAutoCapture(video, canvas, barcodeValues);
+          }
+        } else {
+          // No content but stable — still allow after more frames (fallback)
+          stableCount++;
+          guide.className = 'camera-guide';
+          const fallbackNeeded = STABLE_FRAMES_NEEDED * 3; // 3x more frames needed without content
+          status.textContent = `⚪ Estable sin contenido detectado... ${stableCount}/${fallbackNeeded}`;
+          if (stableCount >= fallbackNeeded) {
+            guide.className = 'camera-guide ready';
+            status.textContent = '🟢 Captura por estabilidad. Procesando...';
+            triggerAutoCapture(video, canvas, []);
+          }
+        }
+      }, AUTO_CHECK_MS);
+    }
+
+    function triggerAutoCapture(video, canvas, preDetectedBarcodes) {
+      stableCount = 0;
+      contentStableCount = 0;
+      prevFrameData = null;
+      autoProcessing = true;
+      clearBarcodeOverlays();
+
+      // Capture at full resolution
+      captureFrame(video, canvas, 'Auto');
+      setTimeout(async () => {
+        if (selectedBlob) {
+          await processImage(preDetectedBarcodes);
+          autoProcessing = false;
+          document.getElementById('autoStatus').textContent = '🟢 Listo — coloca el siguiente producto';
+          document.getElementById('autoGuide').className = 'camera-guide';
+        }
+      }, 300);
+    }
+
+    // ── Detection helpers ──
+
+    function computeEdgeScore(imageData) {
+      // Sobel-like horizontal edge detector on grayscale
+      const w = imageData.width, h = imageData.height, d = imageData.data;
+      let edgePixels = 0, total = 0;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x += 2) { // sample every 2px for speed
+          const idx = (y * w + x) * 4;
+          const idxL = (y * w + x - 1) * 4;
+          const idxR = (y * w + x + 1) * 4;
+          const idxU = ((y - 1) * w + x) * 4;
+          const idxD = ((y + 1) * w + x) * 4;
+          // Grayscale
+          const gL = (d[idxL] + d[idxL+1] + d[idxL+2]) / 3;
+          const gR = (d[idxR] + d[idxR+1] + d[idxR+2]) / 3;
+          const gU = (d[idxU] + d[idxU+1] + d[idxU+2]) / 3;
+          const gD = (d[idxD] + d[idxD+1] + d[idxD+2]) / 3;
+          const gradient = Math.abs(gR - gL) + Math.abs(gD - gU);
+          if (gradient > 30) edgePixels++;
+          total++;
+        }
+      }
+      return total > 0 ? edgePixels / total : 0;
+    }
+
+    function renderBarcodeOverlays(detected, video) {
+      const container = document.getElementById('barcodeOverlays');
+      const camContainer = document.getElementById('autoCamContainer');
+      container.innerHTML = '';
+      const vw = video.videoWidth, vh = video.videoHeight;
+      const dispW = camContainer.clientWidth, dispH = camContainer.clientHeight;
+      const scaleX = dispW / vw, scaleY = dispH / vh;
+
+      detected.forEach(b => {
+        if (!b.boundingBox) return;
+        const box = document.createElement('div');
+        box.className = 'barcode-overlay-box';
+        box.style.left = (b.boundingBox.x * scaleX) + 'px';
+        box.style.top = (b.boundingBox.y * scaleY) + 'px';
+        box.style.width = (b.boundingBox.width * scaleX) + 'px';
+        box.style.height = (b.boundingBox.height * scaleY) + 'px';
+        box.dataset.label = `${b.format}: ${b.rawValue}`;
+        container.appendChild(box);
+      });
+    }
+
+    function clearBarcodeOverlays() {
+      const container = document.getElementById('barcodeOverlays');
+      if (container) container.innerHTML = '';
+    }
+
+    function updateBadge(badgeId, valId, active, text) {
+      const badge = document.getElementById(badgeId);
+      const val = document.getElementById(valId);
+      badge.className = `detect-badge ${active ? 'on' : 'off'}`;
+      val.textContent = text;
+    }
+
+    function stopAutoDetection() {
+      if (autoInterval) { clearInterval(autoInterval); autoInterval = null; }
+      prevFrameData = null;
+      stableCount = 0;
+      autoProcessing = false;
+      contentStableCount = 0;
+      contentDetected = false;
+      lastBarcodes = [];
+      clearBarcodeOverlays();
+      updateBadge('badgeBarcode', 'barcodeDetVal', false, '—');
+      updateBadge('badgeText', 'textDetVal', false, '—');
+      const guide = document.getElementById('autoGuide');
+      if (guide) guide.className = 'camera-guide';
+    }
+
+    function computeSimilarity(prev, curr) {
+      let same = 0;
+      const len = Math.min(prev.length, curr.length);
+      let total = 0;
+      for (let i = 0; i < len; i += 12) {
+        const diff = Math.abs(prev[i] - curr[i]) + Math.abs(prev[i + 1] - curr[i + 1]) + Math.abs(prev[i + 2] - curr[i + 2]);
+        if (diff < 40) same++;
+        total++;
+      }
+      return total > 0 ? same / total : 0;
+    }
+
+    // ── Process ──
+    document.getElementById('processBtn').addEventListener('click', processImage);
+
+    async function processImage(preDetectedBarcodes = []) {
+      if (!selectedBlob) return;
+      const btn = document.getElementById('processBtn');
+      btn.classList.add('loading'); btn.disabled = true;
+
+      // Show pre-detected barcodes immediately if available
+      if (preDetectedBarcodes.length > 0) {
+        const bsec = document.getElementById('barcodeSection');
+        const blist = document.getElementById('barcodeList');
+        bsec.style.display = 'block';
+        blist.innerHTML = preDetectedBarcodes.map(v =>
+          `<div class="barcode-item"><span class="val">${escHtml(v)}</span><span class="fmt">Pre-detectado (cámara)</span></div>`
+        ).join('');
+        document.getElementById('resultsCard').classList.add('visible');
+      }
+
+      const formData = new FormData();
+      formData.append('file', selectedBlob, selectedName);
+
+      try {
+        const engine = document.getElementById('engineSelect').value;
+        const mode = document.getElementById('modeSelect').value;
+        const url = `${API}/api/ocr/label?mode=${mode}&engine=${encodeURIComponent(engine)}`;
+        const res = await fetch(url, { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error || 'Error procesando imagen'); return; }
+        showResults(data);
+        addHistory(selectedName, data);
+      } catch (err) {
+        alert('Error de conexión: ' + err.message);
+      } finally {
+        btn.classList.remove('loading'); btn.disabled = false;
+      }
+    }
+
+    // ── Results ──
+    function showResults(data) {
+      document.getElementById('resultsCard').classList.add('visible');
+      setField('resLote', data.lote);
+      setField('resFab', data.fabricacion);
+      setField('resVenc', data.vencimiento);
+
+      document.getElementById('resTime').textContent = `${data.elapsedSeconds}s`;
+      const strategy = data.strategyUsed || '-';
+      const parts = strategy.split(':');
+      const engineStr = parts[0] || '-';
+      const hasPython = strategy.includes('+Python');
+      document.getElementById('resEngine').textContent = engineStr + (hasPython ? ' + 🐍 Python' : '');
+      document.getElementById('resStrategy').textContent = parts.slice(1).join(':') || '-';
+
+      const mean = data.confidence?.mean ?? 0;
+      const pct = Math.round(mean * 100);
+      const fill = document.getElementById('confFill');
+      fill.style.width = pct + '%';
+      const confColor = pct >= 75 ? 'var(--green)' : pct >= 45 ? 'var(--yellow)' : 'var(--red)';
+      fill.style.background = confColor;
+      const confLbl = document.getElementById('confLabel');
+      confLbl.textContent = pct + '%';
+      confLbl.className = 'confidence-label ' + (pct >= 75 ? 'conf-high' : pct >= 45 ? 'conf-mid' : 'conf-low');
+
+      setFieldConf('confLote', data.lote, pct);
+      setFieldConf('confFab', data.fabricacion, pct);
+      setFieldConf('confVenc', data.vencimiento, pct);
+
+      document.getElementById('rawText').textContent = data.rawText || '(vacío)';
+
+      const barcodes = data.barcodes || [];
+      const bsec = document.getElementById('barcodeSection');
+      const blist = document.getElementById('barcodeList');
+      if (barcodes.length > 0) {
+        bsec.style.display = 'block';
+        blist.innerHTML = barcodes.map(b =>
+          `<div class="barcode-item"><span class="val">${escHtml(b.value)}</span><span class="fmt">${escHtml(b.format)}</span></div>`
+        ).join('');
+      } else {
+        bsec.style.display = 'none';
+      }
+    }
+
+    function setField(id, val) {
+      const el = document.getElementById(id);
+      if (val) { el.textContent = val; el.classList.remove('empty'); }
+      else { el.textContent = 'No detectado'; el.classList.add('empty'); }
+    }
+
+    function setFieldConf(id, val, pct) {
+      const el = document.getElementById(id);
+      el.style.background = val ? (pct >= 75 ? 'var(--green)' : pct >= 45 ? 'var(--yellow)' : 'var(--red)') : 'var(--border)';
+    }
+
+    function escHtml(s) {
+      const d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    document.getElementById('rawToggle').addEventListener('click', () => {
+      const rt = document.getElementById('rawText');
+      const btn = document.getElementById('rawToggle');
+      rt.classList.toggle('visible');
+      btn.textContent = rt.classList.contains('visible') ? 'Ocultar texto crudo ▴' : 'Mostrar texto crudo ▾';
+    });
+
+    // ── History ──
+    function addHistory(name, data) {
+      const item = {
+        name, ts: new Date().toLocaleString(),
+        lote: data.lote || '—', fab: data.fabricacion || '—', venc: data.vencimiento || '—',
+        conf: Math.round((data.confidence?.mean || 0) * 100),
+        time: data.elapsedSeconds,
+      };
+      historyItems.unshift(item);
+      if (historyItems.length > 50) historyItems.pop();
+      try { localStorage.setItem('ocrHistory', JSON.stringify(historyItems)); } catch {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      if (historyItems.length === 0) {
+        document.getElementById('noHistory').style.display = '';
+        document.getElementById('historyTable').style.display = 'none';
+        return;
+      }
+      document.getElementById('noHistory').style.display = 'none';
+      document.getElementById('historyTable').style.display = '';
+      document.getElementById('historyBody').innerHTML = historyItems.map(h => {
+        const cc = h.conf >= 75 ? 'conf-high' : h.conf >= 45 ? 'conf-mid' : 'conf-low';
+        return `<tr>
+          <td style="font-size:.7rem;color:var(--text2)">${escHtml(h.ts)}</td>
+          <td>${escHtml(h.name)}</td>
+          <td>${escHtml(h.lote)}</td>
+          <td>${escHtml(h.fab)}</td>
+          <td>${escHtml(h.venc)}</td>
+          <td class="${cc}">${h.conf}%</td>
+          <td>${h.time}s</td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('clearHistory').addEventListener('click', () => {
+      historyItems.length = 0;
+      localStorage.removeItem('ocrHistory');
+      renderHistory();
+    });
+  </script>
+</body>
+</html>

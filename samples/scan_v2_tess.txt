@@ -1,0 +1,40 @@
+
+=== photo_1_2026-02-25_14-31-38.jpg === [Tesseract:invert 5.802s]
+  Lote= | Fab= | Venc=08/2007
+
+=== photo_1_2026-03-05_14-49-00.jpg === [Tesseract:original 6.304s]
+  Lote= | Fab= | Venc=
+
+=== photo_2_2026-02-25_14-31-38.jpg === [Tesseract:original 5.661s]
+  Lote=5851265 | Fab=12/2021 | Venc=12/2024
+
+=== photo_2_2026-03-05_14-49-00.jpg === [Tesseract:original 3.389s]
+  Lote= | Fab= | Venc=02/2020
+
+=== photo_2026-02-25_14-32-02.jpg === [Tesseract:upscale_sharpen 6.644s]
+  Lote= | Fab= | Venc=
+
+=== photo_3_2026-02-25_14-31-38.jpg === [Tesseract:grayscale_contrast 6.706s]
+  Lote=186293 | Fab= | Venc=09/2022
+
+=== photo_3_2026-03-05_14-49-00.jpg === [Tesseract:grayscale_contrast 5.758s]
+  Lote= | Fab= | Venc=06/2028
+
+=== photo_4_2026-02-25_14-31-38.jpg === [Tesseract:original 9.263s]
+  Lote= | Fab= | Venc=
+
+=== photo_4_2026-03-05_14-49-00.jpg === [Tesseract:upscale_sharpen 4.819s]
+  Lote= | Fab= | Venc=
+
+=== photo_5_2026-02-25_14-31-38.jpg === [Tesseract:original 6.843s]
+  Lote= | Fab= | Venc=
+
+=== photo_5_2026-03-05_14-49-00.jpg === [Tesseract:original 3.671s]
+  Lote=25050408 | Fab=09/2025 | Venc=09/2027
+
+=== photo_6_2026-02-25_14-31-38.jpg === [Tesseract:invert 8.111s]
+  Lote=24A30 | Fab= | Venc=
+
+=== photo_6_2026-03-05_14-49-00.jpg === [Tesseract:original 6.64s]
+  Lote= | Fab= | Venc=
+

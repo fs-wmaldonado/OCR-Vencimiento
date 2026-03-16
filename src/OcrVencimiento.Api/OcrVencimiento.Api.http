@@ -1,0 +1,6 @@
+@OcrVencimiento.Api_HostAddress = http://localhost:5159
+
+GET {{OcrVencimiento.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
